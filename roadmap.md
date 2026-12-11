@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Apply theme-aware glass to the dashboard shortcuts and bottom dock on phone, tablet and desktop; verify signed-in navigation and both tablet orientations without publishing.
+
 - [x] Send rich mobile notifications with available content images and unabridged text; payload tests pass (actual Android image display awaits an updated installed app and device test)
 
 - [x] Match the dashboard gateway and family-services area to the approved desktop/mobile references and verify all target viewports

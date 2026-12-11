@@ -57,6 +57,10 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     meta: [
       { title: "لوحة العائلة — السيف" },
       { name: "description", content: "مركز إدارة عائلة السيف." },
+      { property: "og:title", content: "لوحة العائلة — السيف" },
+      { property: "og:description", content: "مجلس العائلة وخدماتها ومواعيدها في ديوان السيف." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,

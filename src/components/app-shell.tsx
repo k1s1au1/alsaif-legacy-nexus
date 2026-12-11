@@ -37,6 +37,8 @@ import {
   Handshake,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { LiquidDockBackdrop, LiquidDockSelection } from "@/components/liquid-dock-effects";
 import { LineageLegacyIcon } from "@/components/icons/lineage-legacy-icon";
 import "./family-services-icons.css";
 import { useSiteLogo } from "@/hooks/use-site-logo";
@@ -104,23 +106,24 @@ function BottomNavItem({
   const content = (
     <>
       {icon}
-      <span className="text-[11px] font-black uppercase tracking-widest">{label}</span>
+      <LiquidDockSelection active={Boolean(active)} />
+      <span className="text-[11px] font-bold">{label}</span>
     </>
   );
 
   if (onClick) {
     return (
-      <button
+      <Button variant="ghost"
         onClick={onClick}
         aria-pressed={active}
         className={cn(
           "app-shell-dock-item flex flex-col items-center gap-1 transition-all duration-300",
           active && "is-active",
-          active ? "text-gold-primary" : "text-white/40",
+          active ? "text-primary" : "text-muted-foreground",
         )}
       >
         {content}
-      </button>
+      </Button>
     );
   }
 
@@ -131,7 +134,7 @@ function BottomNavItem({
       className={cn(
         "app-shell-dock-item flex flex-col items-center gap-1 transition-all duration-300",
         active && "is-active",
-        active ? "text-gold-primary" : "text-white/40",
+        active ? "text-primary" : "text-muted-foreground",
       )}
     >
       {content}
@@ -961,22 +964,14 @@ function AppShellChrome({
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
             className={cn(
               "app-shell-bottom-dock fixed bottom-8 inset-x-6 z-[70] flex justify-center",
-              !isTabletPortrait && "md:hidden",
               isTabletPortrait && "app-shell-bottom-dock-tablet-portrait",
             )}
           >
             <nav
-              className="app-shell-curved-dock h-16 w-full max-w-sm bg-[var(--nav-bg)]/95 border border-white/10 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.4)] flex items-center justify-around px-4 relative overflow-hidden transition-all duration-500"
+              className="app-shell-curved-dock relative grid w-full items-center"
               aria-label="شريط التنقل السفلي"
             >
-              <svg
-                className="app-shell-dock-curve"
-                viewBox="0 0 1000 82"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M -20 72 Q 500 -18 1020 72" />
-              </svg>
+              <LiquidDockBackdrop />
 
               <BottomNavItem
                 to="/dashboard"
@@ -998,19 +993,20 @@ function AppShellChrome({
 
               <span className="app-shell-dock-separator" aria-hidden="true" />
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 aria-expanded={showQuickActions}
                 onClick={() => setShowQuickActions(true)}
                 className={cn(
                   "app-shell-dock-item app-shell-dock-services relative flex flex-col items-center justify-center gap-1 bg-transparent transition-all duration-300",
                   familyServicesDockActive && "is-active",
-                  familyServicesDockActive ? "text-gold-primary" : "text-white/40",
+                  familyServicesDockActive ? "text-primary" : "text-muted-foreground",
                 )}
               >
                 <LayoutGrid size={20} strokeWidth={2} aria-hidden="true" />
+                <LiquidDockSelection active={familyServicesDockActive} />
                 <span className="text-[11px] font-black whitespace-nowrap">خدمات العائلة</span>
-              </button>
+              </Button>
 
               <span className="app-shell-dock-separator" aria-hidden="true" />
 
@@ -1025,18 +1021,19 @@ function AppShellChrome({
 
               <span className="app-shell-dock-separator" aria-hidden="true" />
 
-              <button
+              <Button variant="ghost"
                 onClick={() => setShowMoreHub(true)}
                 aria-expanded={showMoreHub}
                 className={cn(
                   "app-shell-dock-item flex flex-col items-center gap-1 transition-all duration-300",
                   moreDockActive && "is-active",
-                  moreDockActive ? "text-gold-primary" : "text-white/40",
+                  moreDockActive ? "text-primary" : "text-muted-foreground",
                 )}
               >
                 <MoreHorizontal size={20} />
+                <LiquidDockSelection active={moreDockActive} />
                 <span className="text-[11px] font-black uppercase">المزيد</span>
-              </button>
+              </Button>
             </nav>
           </motion.div>
 

@@ -1,0 +1,178 @@
+/* Glass material follows the member's identity; it never supplies a new palette. */
+:root {
+  --glass-surface: color-mix(in srgb, var(--card) 76%, transparent);
+  --glass-rim: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--card) 85%, transparent);
+  --glass-shadow: 0 16px 42px -18px color-mix(in srgb, var(--foreground) 30%, transparent);
+  --glass-dock-surface: color-mix(in srgb, var(--nav-bg, var(--primary)) 82%, transparent);
+  --glass-dock-ink: var(--identity-text-on-nav, var(--primary-foreground));
+  --glass-dock-icon: var(--identity-icon-on-nav, var(--glass-dock-ink));
+  --glass-dock-rim: color-mix(in srgb, var(--glass-dock-ink) 28%, transparent);
+  --glass-dock-selection: color-mix(in srgb, var(--glass-dock-ink) 15%, transparent);
+}
+
+/* Deliberately more specific than the old phone/tablet curved-horizon rules. */
+html body main.app-shell-main > .app-shell-bottom-dock {
+  position: fixed !important;
+  display: flex !important;
+  inset-inline: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 70;
+}
+
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 76px !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--glass-dock-rim) !important;
+  border-radius: 28px !important;
+  background: transparent !important;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-dock-rim) !important;
+  backdrop-filter: none !important;
+  isolation: isolate !important;
+  pointer-events: auto !important;
+}
+
+.liquid-dock-definitions { position: absolute; width: 0; height: 0; pointer-events: none; }
+.liquid-dock-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--glass-dock-surface);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 1px var(--glass-dock-rim), inset 0 -1px 1px var(--glass-dock-rim);
+}
+@supports (backdrop-filter: url("#alsaif-dock-refraction") blur(22px)) {
+  .liquid-dock-backdrop { backdrop-filter: url("#alsaif-dock-refraction") blur(22px) saturate(160%); }
+}
+
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 60px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-radius: 21px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--glass-dock-ink) !important;
+  font-family: inherit !important;
+  transform: none !important;
+  isolation: isolate;
+  transition: opacity 180ms ease !important;
+}
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item > svg {
+  position: relative;
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  color: var(--glass-dock-icon) !important;
+  stroke-width: 1.9 !important;
+  filter: none !important;
+  transition: translate 220ms ease;
+}
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item > span:not(.liquid-dock-selection) {
+  position: relative;
+  max-width: 100% !important;
+  color: var(--glass-dock-ink) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.25 !important;
+  overflow: visible !important;
+}
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item > .liquid-dock-selection {
+  position: absolute !important;
+  z-index: -1;
+  inset: 0 !important;
+  max-width: none !important;
+  border: 1px solid var(--glass-dock-rim);
+  border-radius: inherit;
+  background: var(--glass-dock-selection);
+  box-shadow: inset 0 1px 0 var(--glass-dock-rim);
+  pointer-events: none;
+}
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item:is(.is-active, :hover) > svg { translate: 0 -2px; }
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item:focus-visible {
+  outline: 2px solid var(--glass-dock-ink) !important;
+  outline-offset: -3px !important;
+}
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item::before,
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item::after,
+html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-separator {
+  display: none !important;
+}
+html body main.app-shell-main > .app-shell-content { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* The gateway artwork and live welcome remain untouched; only shortcut materials change. */
+html body main .family-services-paper {
+  --family-services-paper: var(--glass-surface);
+  --family-services-card: var(--glass-surface);
+  --family-services-line: var(--glass-rim);
+}
+html body main .family-services-paper .family-services-paper__sheet {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body main .family-services-paper .family-services-paper__service {
+  border: 1px solid var(--glass-rim) !important;
+  border-radius: 8px !important;
+  background: var(--glass-surface) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+  transition: transform 220ms ease, box-shadow 220ms ease !important;
+}
+html body main .family-services-paper .family-services-paper__service:hover { transform: translateY(-3px); }
+html body main .family-services-paper .family-services-paper__service:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  html body main.app-shell-main > .app-shell-bottom-dock { bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock { height: 84px !important; padding: 8px !important; border-radius: 32px !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item { height: 66px !important; border-radius: 24px !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item > span:not(.liquid-dock-selection) { font-size: 12px !important; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  html body main.app-shell-main > .app-shell-bottom-dock { bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock { height: 62px !important; padding: 4px !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item { height: 52px !important; gap: 2px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-dock-backdrop { backdrop-filter: blur(22px); }
+  html body main .family-services-paper .family-services-paper__service { transition: none !important; transform: none !important; }
+  html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-dock > .app-shell-dock-item > svg { transition: none; translate: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-dock-backdrop { background: var(--nav-bg, var(--primary)); backdrop-filter: none; }
+  html body main .family-services-paper .family-services-paper__service { background: var(--card) !important; backdrop-filter: none; }
+}
