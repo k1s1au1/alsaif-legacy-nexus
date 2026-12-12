@@ -33,6 +33,11 @@ export const Route = createFileRoute("/_authenticated/majlis")({
     meta: [
       { title: "الأخبار العائلية — السيف" },
       { name: "description", content: "تابع أخبار العائلة وإعلانات المجلس ومستجداتها أولًا بأول." },
+    
+      {"property":"og:title","content":"الأخبار العائلية — السيف"},
+      {"property":"og:description","content":"تابع أخبار العائلة وإعلانات المجلس ومستجداتها أولًا بأول."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: MajlisPage,

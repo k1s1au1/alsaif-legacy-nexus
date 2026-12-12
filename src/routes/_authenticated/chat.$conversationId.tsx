@@ -66,6 +66,14 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Route = createFileRoute("/_authenticated/chat/$conversationId")({
+  head: () => ({ meta: [
+      {"title":"المحادثة الخاصة — السيف"},
+      {"name":"description","content":"محادثة خاصة بين أعضاء مجلس السيف."},
+      {"property":"og:title","content":"المحادثة الخاصة — السيف"},
+      {"property":"og:description","content":"محادثة خاصة بين أعضاء مجلس السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   ssr: false,
   component: ConversationRoute,
 });

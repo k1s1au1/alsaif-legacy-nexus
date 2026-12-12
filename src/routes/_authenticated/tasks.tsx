@@ -37,6 +37,11 @@ export const Route = createFileRoute("/_authenticated/tasks")({
     meta: [
       { title: "المسؤوليات — السيف" },
       { name: "description", content: "إدارة مهام ومسؤوليات أعضاء عائلة السيف." },
+    
+      {"property":"og:title","content":"المسؤوليات — السيف"},
+      {"property":"og:description","content":"إدارة مهام ومسؤوليات أعضاء عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: TasksPage,

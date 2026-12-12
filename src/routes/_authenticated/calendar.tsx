@@ -42,6 +42,9 @@ export const Route = createFileRoute("/_authenticated/calendar")({
         content:
           "تقويم العائلة الشهري: الاجتماعات والمناسبات والرحلات والمهام في مكان واحد.",
       },
+    
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: FamilyCalendarPage,

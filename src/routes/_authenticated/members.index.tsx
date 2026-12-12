@@ -32,6 +32,11 @@ export const Route = createFileRoute("/_authenticated/members/")({
     meta: [
       { title: "الأعضاء — السيف" },
       { name: "description", content: "تصفح ملفات تعريف جميع أعضاء نظام عائلة السيف." },
+    
+      {"property":"og:title","content":"الأعضاء — السيف"},
+      {"property":"og:description","content":"تصفح ملفات تعريف جميع أعضاء نظام عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: MembersPage,

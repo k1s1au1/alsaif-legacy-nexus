@@ -41,6 +41,11 @@ export const Route = createFileRoute("/_authenticated/chat")({
     meta: [
       { title: "المحادثات — السيف" },
       { name: "description", content: "محادثات فردية وجماعية مباشرة." },
+    
+      {"property":"og:title","content":"المحادثات — السيف"},
+      {"property":"og:description","content":"محادثات فردية وجماعية مباشرة."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: ChatLayout,

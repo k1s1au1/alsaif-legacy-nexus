@@ -11,6 +11,14 @@ type OauthApi = {
 const oauthApi = () => (supabase.auth as unknown as { oauth: OauthApi }).oauth;
 
 export const Route = createFileRoute("/.lovable/oauth/consent")({
+  head: () => ({ meta: [
+      {"title":"الموافقة على الربط — السيف"},
+      {"name":"description","content":"مراجعة طلب ربط حسابك في مجلس السيف بخدمة خارجية."},
+      {"property":"og:title","content":"الموافقة على الربط — السيف"},
+      {"property":"og:description","content":"مراجعة طلب ربط حسابك في مجلس السيف بخدمة خارجية."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({
     authorization_id: typeof s.authorization_id === "string" ? s.authorization_id : "",

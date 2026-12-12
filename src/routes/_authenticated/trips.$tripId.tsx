@@ -35,7 +35,13 @@ import "@/components/trip-detail.css";
 export const Route = createFileRoute("/_authenticated/trips/$tripId")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "تفاصيل الرحلة — السيف" }],
+    meta: [{ title: "تفاصيل الرحلة — السيف" },
+      {"name":"description","content":"برنامج رحلة العائلة والحضور والتجهيزات في ديوان السيف."},
+      {"property":"og:title","content":"تفاصيل الرحلة — السيف"},
+      {"property":"og:description","content":"برنامج رحلة العائلة والحضور والتجهيزات في ديوان السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ],
   }),
   component: TripDetail,
 });

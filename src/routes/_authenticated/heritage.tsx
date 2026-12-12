@@ -33,6 +33,11 @@ export const Route = createFileRoute("/_authenticated/heritage")({
     meta: [
       { title: "نسب وأثر — السيف" },
       { name: "description", content: "قصائد، قصص، وموروثات عائلة السيف." },
+    
+      {"property":"og:title","content":"نسب وأثر — السيف"},
+      {"property":"og:description","content":"قصائد، قصص، وموروثات عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: HeritagePage,

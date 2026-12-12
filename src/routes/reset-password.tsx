@@ -7,7 +7,13 @@ import { Loader2 } from "lucide-react";
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "إعادة تعيين كلمة المرور — السيف" }],
+    meta: [{ title: "إعادة تعيين كلمة المرور — السيف" },
+      {"name":"description","content":"استعادة الوصول إلى حسابك الخاص في ديوان السيف."},
+      {"property":"og:title","content":"إعادة تعيين كلمة المرور — السيف"},
+      {"property":"og:description","content":"استعادة الوصول إلى حسابك الخاص في ديوان السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ],
   }),
   component: ResetPasswordPage,
 });

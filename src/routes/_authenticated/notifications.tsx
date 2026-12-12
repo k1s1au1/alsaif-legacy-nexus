@@ -19,6 +19,14 @@ import { isMeetingActive, startOfLocalTodayIso } from "@/lib/day-lifecycle";
 import { useDayBoundaryKey } from "@/hooks/use-day-boundary";
 
 export const Route = createFileRoute("/_authenticated/notifications")({
+  head: () => ({ meta: [
+      {"title":"مركز الإشعارات — السيف"},
+      {"name":"description","content":"تابع إشعارات مجلس السيف ومواعيد العائلة والمهام والمحادثات."},
+      {"property":"og:title","content":"مركز الإشعارات — السيف"},
+      {"property":"og:description","content":"تابع إشعارات مجلس السيف ومواعيد العائلة والمهام والمحادثات."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   component: NotificationsPage,
 });
 

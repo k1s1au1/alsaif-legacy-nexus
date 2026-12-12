@@ -7,7 +7,13 @@ import "./tv-login.css";
 
 export const Route = createFileRoute("/tv-login")({
   ssr: false,
-  head: () => ({ meta: [{ title: "دخول التلفزيون — مجلس السيف" }, { name: "robots", content: "noindex,nofollow" }, { name: "referrer", content: "no-referrer" }] }),
+  head: () => ({ meta: [{ title: "دخول التلفزيون — مجلس السيف" }, { name: "robots", content: "noindex,nofollow" }, { name: "referrer", content: "no-referrer" },
+      {"name":"description","content":"اعتماد تسجيل دخول تلفزيون العائلة إلى مجلس السيف."},
+      {"property":"og:title","content":"دخول التلفزيون — مجلس السيف"},
+      {"property":"og:description","content":"اعتماد تسجيل دخول تلفزيون العائلة إلى مجلس السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   component: TvLoginApproval,
 });
 type Approval = { id: string; approvalSecret: string };

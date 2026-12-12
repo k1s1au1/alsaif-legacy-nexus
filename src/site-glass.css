@@ -1,0 +1,153 @@
+/* Site-wide materials: glass belongs to controls and individual items, not page bands. */
+:root {
+  --glass-content-surface: color-mix(in srgb, var(--card) 88%, transparent);
+  --glass-dialog-surface: color-mix(in srgb, var(--popover, var(--card)) 94%, transparent);
+  --glass-field-surface: color-mix(in srgb, var(--card) 70%, var(--muted) 30%);
+  --glass-control-surface: color-mix(in srgb, var(--primary) 92%, transparent);
+  --glass-control-rim: color-mix(in srgb, var(--primary-foreground) 32%, transparent);
+  --glass-control-shadow: 0 8px 20px -12px color-mix(in srgb, var(--primary) 45%, transparent);
+  --glass-item-shadow: 0 8px 24px -18px color-mix(in srgb, var(--foreground) 24%, transparent);
+  --glass-content-backdrop: linear-gradient(160deg, color-mix(in srgb, var(--primary) 5%, transparent), transparent 36%, color-mix(in srgb, var(--muted) 65%, transparent));
+}
+
+html body main.app-shell-main > .app-shell-content {
+  background-image: var(--glass-content-backdrop);
+  background-attachment: fixed;
+}
+
+/* Registered item surfaces, including legacy cards, share one material. */
+html body :is(.app-shell-content, .member-dialog-panel) :is(
+  .card-surface, [data-glass-surface="card"], .community-post,
+  .admin-metric-card, .admin-role-card, .admin-restricted-card,
+  .meeting-ledger-row, .meeting-ledger-calendar, .community-selected
+),
+html body [data-glass-surface="card"] {
+  background: var(--glass-content-surface) !important;
+  border-color: var(--glass-rim) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-item-shadow) !important;
+  backdrop-filter: blur(14px) saturate(130%);
+}
+
+/* Dense pages stay unframed; their individual records carry the glass. */
+html body .app-shell-content .meetings-ledger {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+html body :is(
+  [data-glass-surface="dialog"], [data-glass-surface="popover"], [data-glass-surface="sheet"],
+  .member-dialog-panel:not(.community-image-viewer), .meeting-ledger-dialog,
+  .meeting-ledger-calendar-dialog, .settings-modal, .admin-health-dialog
+) {
+  background: var(--glass-dialog-surface) !important;
+  border: 1px solid var(--glass-rim) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+  backdrop-filter: blur(24px) saturate(145%);
+  color: var(--foreground);
+}
+html body [data-glass-surface="dialog"] {
+  width: min(100% - 24px, 32rem);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+html body .app-shell-content .chat-thread-header,
+html body .app-shell-content .chat-composer {
+  background: var(--glass-content-surface);
+  border-color: var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(14px);
+}
+
+html body :is([data-glass-surface="tabs"], .admin-navigation, .settings-section-nav, .community-filters) {
+  background: var(--glass-content-surface) !important;
+  border: 1px solid var(--glass-rim);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-item-shadow);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+html body [data-glass-surface="tabs"] {
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  justify-content: flex-start;
+  overflow-x: auto;
+  gap: 4px;
+}
+html body [data-glass-trigger="tab"] {
+  min-height: 36px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  letter-spacing: 0;
+}
+html body [data-glass-trigger="tab"][data-state="active"] {
+  color: var(--primary);
+  background: var(--glass-field-surface);
+  border-color: var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-item-shadow);
+}
+
+html body :is(.app-shell-content, .member-dialog-panel, [data-glass-surface="dialog"])
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), textarea),
+html body [data-glass-surface="field"] {
+  background-color: var(--glass-field-surface) !important;
+  border-color: var(--input, var(--glass-rim)) !important;
+  border-radius: 8px;
+  color: var(--foreground);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  letter-spacing: 0;
+}
+html body :is([data-glass-surface="field"], .app-shell-content input, .app-shell-content textarea):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px;
+}
+
+/* Semantic button variants preserve destructive and disabled states. */
+.glass-button-primary {
+  background: var(--glass-control-surface);
+  border: 1px solid var(--glass-control-rim);
+  box-shadow: inset 0 1px 0 var(--glass-control-rim), var(--glass-control-shadow);
+  backdrop-filter: blur(10px);
+}
+.glass-button-outline, .glass-button-secondary {
+  background: var(--glass-content-surface);
+  border-color: var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-item-shadow);
+}
+.glass-button-primary:active:not(:disabled),
+.glass-button-outline:active:not(:disabled),
+.glass-button-secondary:active:not(:disabled) { scale: 0.98; }
+.glass-button-primary, .glass-button-outline, .glass-button-secondary { transition: scale 180ms ease, background-color 180ms ease; }
+html body .app-shell-content .btn-gold {
+  border: 1px solid var(--glass-control-rim);
+  box-shadow: inset 0 1px 0 var(--glass-control-rim), var(--glass-control-shadow);
+}
+
+/* Never blur uploaded media, chat text, game tables, or the heritage gateway. */
+@supports not (backdrop-filter: blur(1px)) {
+  html body :is([data-glass-surface], .card-surface, .community-post, .member-dialog-panel) { background-color: var(--card) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html body :is([data-glass-surface], .card-surface, .community-post, .member-dialog-panel,
+    .admin-navigation, .settings-section-nav, .community-filters, .settings-modal,
+    .admin-metric-card, .meeting-ledger-dialog, .meeting-ledger-calendar-dialog, .admin-health-dialog) {
+    background: var(--card) !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-button-primary, .glass-button-outline, .glass-button-secondary { transition: none; scale: none !important; }
+  html body main.app-shell-main > .app-shell-content { background-attachment: scroll; }
+}
+@media (forced-colors: active) {
+  html body :is([data-glass-surface], .card-surface, .community-post, .member-dialog-panel) {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid CanvasText !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}

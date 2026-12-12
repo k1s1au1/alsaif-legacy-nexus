@@ -81,6 +81,11 @@ export const Route = createFileRoute("/_authenticated/admin")({
     meta: [
       { title: "الإدارة — السيف" },
       { name: "description", content: "مركز إدارة عائلة السيف." },
+    
+      {"property":"og:title","content":"الإدارة — السيف"},
+      {"property":"og:description","content":"مركز إدارة عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: AdminPage,

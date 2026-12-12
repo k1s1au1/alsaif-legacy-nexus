@@ -30,6 +30,11 @@ export const Route = createFileRoute("/_authenticated/profile")({
     meta: [
       { title: "الملف الشخصي — السيف" },
       { name: "description", content: "إدارة بيانات حسابك الشخصية وكلمة المرور وصورة الملف." },
+    
+      {"property":"og:title","content":"الملف الشخصي — السيف"},
+      {"property":"og:description","content":"إدارة بيانات حسابك الشخصية وكلمة المرور وصورة الملف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: ProfilePage,

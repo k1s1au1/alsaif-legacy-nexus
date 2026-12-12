@@ -28,6 +28,11 @@ export const Route = createFileRoute("/_authenticated/meetings")({
     meta: [
       { title: "الاجتماعات العائلية — السيف" },
       { name: "description", content: "جدول اجتماعات وفعاليات عائلة السيف." },
+    
+      {"property":"og:title","content":"الاجتماعات العائلية — السيف"},
+      {"property":"og:description","content":"جدول اجتماعات وفعاليات عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: MeetingsPage,

@@ -72,6 +72,14 @@ const SETTINGS_SECTIONS: {
 ];
 
 export const Route = createFileRoute("/_authenticated/settings")({
+  head: () => ({ meta: [
+      {"title":"الإعدادات — السيف"},
+      {"name":"description","content":"تخصيص المظهر والتنقل والإشعارات وحماية حسابك في ديوان السيف."},
+      {"property":"og:title","content":"الإعدادات — السيف"},
+      {"property":"og:description","content":"تخصيص المظهر والتنقل والإشعارات وحماية حسابك في ديوان السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   ssr: false,
   component: SettingsPage,
 });

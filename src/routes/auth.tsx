@@ -41,6 +41,11 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "مجلس السيف — بوابة الدخول" },
       { name: "description", content: "بوابة الدخول الخاصة بأعضاء عائلة السيف." },
+    
+      {"property":"og:title","content":"مجلس السيف — بوابة الدخول"},
+      {"property":"og:description","content":"بوابة الدخول الخاصة بأعضاء عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: AuthPage,

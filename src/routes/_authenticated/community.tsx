@@ -19,7 +19,12 @@ export const Route = createFileRoute("/_authenticated/community")({
     post:typeof search.post==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(search.post)?search.post:undefined,
     create:typeof search.create==="string"?search.create:undefined,
   }),
-  head:()=>({meta:[{title:"ركن الأعضاء — السيف"},{name:"description",content:"مساحة الأعضاء لمشاركة اليوميات والأسئلة مع تصويت العائلة."}]}),
+  head:()=>({meta:[{title:"ركن الأعضاء — السيف"},{name:"description",content:"مساحة الأعضاء لمشاركة اليوميات والأسئلة مع تصويت العائلة."},
+      {"property":"og:title","content":"ركن الأعضاء — السيف"},
+      {"property":"og:description","content":"مساحة الأعضاء لمشاركة اليوميات والأسئلة مع تصويت العائلة."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ]}),
   component:CommunityPage,
 });
 const KIND_META={diary:{label:"يوميات",icon:BookOpen},question:{label:"سؤال للعائلة",icon:HelpCircle}};

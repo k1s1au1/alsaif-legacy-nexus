@@ -15,6 +15,11 @@ export const Route = createFileRoute("/_authenticated/vault")({
     meta: [
       { title: "خزنة الوثائق والوصايا — السيف" },
       { name: "description", content: "مكتبة الوثائق العائلية والوصايا." },
+    
+      {"property":"og:title","content":"خزنة الوثائق والوصايا — السيف"},
+      {"property":"og:description","content":"مكتبة الوثائق العائلية والوصايا."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: SecureVaultPage,

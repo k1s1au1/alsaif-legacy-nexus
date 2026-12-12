@@ -40,6 +40,11 @@ export const Route = createFileRoute("/_authenticated/trips/")({
     meta: [
       { title: "الترفيه — السيف" },
       { name: "description", content: "وجهات ترفيهية وفعاليات عائلية لتعزيز الترابط." },
+    
+      {"property":"og:title","content":"الترفيه — السيف"},
+      {"property":"og:description","content":"وجهات ترفيهية وفعاليات عائلية لتعزيز الترابط."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: TripsPage,

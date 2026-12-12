@@ -26,6 +26,11 @@ export const Route = createFileRoute("/_authenticated/archive")({
     meta: [
       { title: "الألبوم العائلي — السيف" },
       { name: "description", content: "أرشيف الصور ومقاطع الفيديو التذكارية لعائلة السيف." },
+    
+      {"property":"og:title","content":"الألبوم العائلي — السيف"},
+      {"property":"og:description","content":"أرشيف الصور ومقاطع الفيديو التذكارية لعائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: ArchivePage,

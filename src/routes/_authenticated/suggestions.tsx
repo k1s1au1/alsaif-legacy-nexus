@@ -15,6 +15,11 @@ export const Route = createFileRoute("/_authenticated/suggestions")({
     meta: [
       { title: "صندوق المقترحات — السيف" },
       { name: "description", content: "أرسل مقترحك أو ملاحظتك بسرية تامة." },
+    
+      {"property":"og:title","content":"صندوق المقترحات — السيف"},
+      {"property":"og:description","content":"أرسل مقترحك أو ملاحظتك بسرية تامة."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: SuggestionsPage,

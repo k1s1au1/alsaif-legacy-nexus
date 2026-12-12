@@ -28,6 +28,11 @@ export const Route = createFileRoute("/_authenticated/finance")({
     meta: [
       { title: "صندوق العائلة — السيف" },
       { name: "description", content: "إدارة مساهمات ومصاريف صندوق العائلة." },
+    
+      {"property":"og:title","content":"صندوق العائلة — السيف"},
+      {"property":"og:description","content":"إدارة مساهمات ومصاريف صندوق العائلة."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: FinancePage,

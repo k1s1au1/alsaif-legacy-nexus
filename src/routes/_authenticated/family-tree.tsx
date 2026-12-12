@@ -44,6 +44,11 @@ export const Route = createFileRoute("/_authenticated/family-tree")({
         name: "description",
         content: "أنساب عائلة السيف وإرثها المحفوظ عبر الأجيال.",
       },
+    
+      {"property":"og:title","content":"نسب وأثر"},
+      {"property":"og:description","content":"أنساب عائلة السيف وإرثها المحفوظ عبر الأجيال."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: FamilyTreePage,

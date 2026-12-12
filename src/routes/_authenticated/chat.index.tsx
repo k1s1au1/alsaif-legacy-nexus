@@ -2,6 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/chat/")({
+  head: () => ({ meta: [
+      {"title":"قائمة المحادثات — السيف"},
+      {"name":"description","content":"اختر محادثة للتواصل مع أفراد عائلة السيف."},
+      {"property":"og:title","content":"قائمة المحادثات — السيف"},
+      {"property":"og:description","content":"اختر محادثة للتواصل مع أفراد عائلة السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   ssr: false,
   component: ChatEmpty,
 });

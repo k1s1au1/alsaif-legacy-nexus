@@ -5,6 +5,14 @@ import { MillionaireDemo } from "@/components/entertainment/millionaire-demo";
 import "./game-previews.css";
 
 export const Route = createFileRoute("/game-previews")({
+  head: () => ({ meta: [
+      {"title":"نماذج ألعاب المجلس — السيف"},
+      {"name":"description","content":"معاينة طاولات ألعاب مجلس السيف."},
+      {"property":"og:title","content":"نماذج ألعاب المجلس — السيف"},
+      {"property":"og:description","content":"معاينة طاولات ألعاب مجلس السيف."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
+    ] }),
   ssr: false,
   component: GamePreviews,
 });

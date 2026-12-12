@@ -35,6 +35,11 @@ export const Route = createFileRoute("/_authenticated/events")({
     meta: [
       { title: "المهام — السيف" },
       { name: "description", content: "مهام وأنشطة العائلة القادمة." },
+    
+      {"property":"og:title","content":"المهام — السيف"},
+      {"property":"og:description","content":"مهام وأنشطة العائلة القادمة."},
+      {"property":"og:type","content":"website"},
+      {"name":"twitter:card","content":"summary"}
     ],
   }),
   component: EventsPage,
