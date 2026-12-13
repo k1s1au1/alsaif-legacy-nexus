@@ -5,3 +5,4 @@
 - Resolve push content from destination IDs inside privileged database sending helpers; never expose the content resolver to public or signed-in RPC callers.
 - Sign private storage images (chat, trips) inside the send-push function and limit chat-image pushes to that conversation's members; FCM needs HTTPS links and private files must never reach outsiders.
 - Load glass materials after legacy styles and opt shared controls in with semantic surface attributes; keep header, gateway media, chat bubbles and game tables independent to preserve readability and saved themes.
+- Keep responsive dock visibility and its content clearance together in the glass layer; use the shell's portrait-tablet identity to preserve touch navigation when a tablet has a pointer.

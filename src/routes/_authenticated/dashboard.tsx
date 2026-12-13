@@ -47,7 +47,6 @@ import {
   useDashboardCounts,
   useUpcomingEvents,
   useDashboardAnnouncements,
-  useFundBalance,
   useHeritageSnippet,
 } from "@/hooks/use-dashboard-data";
 
@@ -302,7 +301,6 @@ function Dashboard() {
   const { data: countsData } = useDashboardCounts();
   const { data: eventsData } = useUpcomingEvents();
   const { data: announcementsData } = useDashboardAnnouncements();
-  const { data: fundBalance } = useFundBalance();
   const { data: heritageSnippet } = useHeritageSnippet();
 
   const spiritualQuote = useMemo(() => {
@@ -651,7 +649,6 @@ function Dashboard() {
 
         {/* 7. READ-ONLY FAMILY STATISTICS */}
         <FamilyStatsStrip
-          balance={fundBalance || 0}
           members={countsData?.members || 0}
           trips={eventsData?.trips.length || 0}
           tasks={countsData?.tasks || 0}

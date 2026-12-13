@@ -23,7 +23,6 @@ import {
   useDashboardAnnouncements,
   useUpcomingEvents,
   useDashboardCounts,
-  useFundBalance,
   useHeritageSnippet,
   useProfile,
 } from "@/hooks/use-dashboard-data";
@@ -272,7 +271,6 @@ export function DesktopDashboardExtras({
   const { data: eventsData } = useUpcomingEvents();
   const { data: announcementsData } = useDashboardAnnouncements();
   const { data: counts } = useDashboardCounts();
-  const { data: fundBalance } = useFundBalance();
   const { data: heritage } = useHeritageSnippet();
   const { data: profile } = useProfile();
   const logo = useSiteLogo();
@@ -637,7 +635,6 @@ export function DesktopDashboardExtras({
 
         <FamilyStatsStrip
           className="family-stats-strip--desktop"
-          balance={fundBalance || 0}
           members={counts?.members || 0}
           trips={eventsData?.trips?.length || 0}
           tasks={counts?.tasks || 0}

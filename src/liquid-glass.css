@@ -131,6 +131,46 @@ html body main.app-shell-main > .app-shell-bottom-dock > nav.app-shell-curved-do
 }
 html body main.app-shell-main > .app-shell-content { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
 
+/* Phones and portrait tablets keep dock shortcuts, not a duplicate below the model. */
+@media (max-width: 767.98px), (min-width: 768px) and (max-width: 1600px) and (orientation: portrait) and (pointer: coarse) {
+  html body main.app-shell-main .dashboard-page.max-w-6xl.mx-auto.space-y-12 > .family-services-section {
+    display: none !important;
+  }
+  html body main.app-shell-main .dashboard-page.max-w-6xl.mx-auto.space-y-12 {
+    gap: 24px !important;
+  }
+  html body main.app-shell-main .dashboard-page.max-w-6xl.mx-auto.space-y-12 > :not(.dashboard-portal-hero) {
+    margin-block: 0 !important;
+  }
+  html body main.app-shell-main .dashboard-page.max-w-6xl.mx-auto.space-y-12 > :is(.dashboard-news-section, .family-agenda--mobile-only) {
+    order: 2 !important;
+  }
+}
+
+/* Keyboard-equipped tablets still use the tablet identity detected by the shell. */
+html body main.app-shell-main[data-tablet-portrait="true"] .dashboard-page.max-w-6xl.mx-auto.space-y-12 > .family-services-section {
+  display: none !important;
+}
+html body main.app-shell-main[data-tablet-portrait="true"] .dashboard-page.max-w-6xl.mx-auto.space-y-12 {
+  gap: 24px !important;
+}
+html body main.app-shell-main[data-tablet-portrait="true"] .dashboard-page.max-w-6xl.mx-auto.space-y-12 > :not(.dashboard-portal-hero) {
+  margin-block: 0 !important;
+}
+
+/* Top/side navigation owns computers and landscape tablets; reclaim dock clearance too. */
+@media (min-width: 768px) and (pointer: fine), (min-width: 768px) and (min-height: 600px) and (orientation: landscape), (min-width: 1600.01px) {
+  html body main.app-shell-main:not([data-tablet-portrait="true"]) > .app-shell-bottom-dock {
+    display: none !important;
+  }
+  html body main.app-shell-main:not([data-tablet-portrait="true"]) {
+    padding-bottom: 0 !important;
+  }
+  html body main.app-shell-main:not([data-tablet-portrait="true"]) > .app-shell-content {
+    padding-bottom: 32px !important;
+  }
+}
+
 /* The gateway artwork and live welcome remain untouched; only shortcut materials change. */
 html body main .family-services-paper {
   --family-services-paper: var(--glass-surface);
