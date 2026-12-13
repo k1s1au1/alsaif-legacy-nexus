@@ -19,7 +19,8 @@ html body main.app-shell-main > .app-shell-content {
 html body :is(.app-shell-content, .member-dialog-panel) :is(
   .card-surface, [data-glass-surface="card"], .community-post,
   .admin-metric-card, .admin-role-card, .admin-restricted-card,
-  .meeting-ledger-row, .meeting-ledger-calendar, .community-selected
+  .meeting-ledger-row, .meeting-ledger-calendar, .community-selected,
+  .majlis-editorial-card, .trip-ticket--planning, .vault-document-row
 ),
 html body [data-glass-surface="card"] {
   background: var(--glass-content-surface) !important;
@@ -62,12 +63,17 @@ html body .app-shell-content .chat-composer {
   backdrop-filter: blur(14px);
 }
 
-html body :is([data-glass-surface="tabs"], .admin-navigation, .settings-section-nav, .community-filters) {
+html body :is([data-glass-surface="tabs"], .admin-navigation, .settings-section-nav, .community-filters, .trips-section-tabs > button:not([aria-pressed="true"]), .vault-filters button:not([aria-pressed="true"])) {
   background: var(--glass-content-surface) !important;
   border: 1px solid var(--glass-rim);
   border-radius: 8px;
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-item-shadow);
   backdrop-filter: blur(18px) saturate(130%);
+}
+
+html body .app-shell-content :is(.trip-ticket--planning, .majlis-editorial-card, .vault-document-row):focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 html body [data-glass-surface="tabs"] {
   max-width: 100%;

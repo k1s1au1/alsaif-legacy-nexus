@@ -315,6 +315,7 @@ function NotificationsPage() {
             filtered.map((n) => (
               <div
                 key={n.id}
+                data-glass-surface="card"
                 className="flex items-start gap-4 px-5 py-4 hover:bg-primary/5 transition-colors border-b border-border/40 last:border-b-0 group"
               >
                 <div

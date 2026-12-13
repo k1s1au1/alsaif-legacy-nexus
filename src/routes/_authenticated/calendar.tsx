@@ -425,7 +425,7 @@ function FamilyCalendarPage() {
         </div>
 
         {/* Calendar grid */}
-        <div className="rounded-3xl border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-[0_20px_60px_-30px_rgba(0,0,0,0.35)]">
+        <div data-glass-surface="card" className="rounded-3xl border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-[0_20px_60px_-30px_rgba(0,0,0,0.35)]">
           <div className="grid grid-cols-7 border-b border-border/40 bg-muted/30">
             {WEEKDAYS.map((w) => (
               <div

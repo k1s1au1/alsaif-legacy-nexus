@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Extend glass materials to site cards, forms, tabs and dialogs; verify signed-in sections and phone/tablet/desktop layouts without publishing.
+- [x] Extend glass materials to site cards, forms, tabs and dialogs; verify signed-in sections and phone/tablet/desktop layouts without publishing.
 - [ ] Review shared-file access findings; user chose to defer; leave all three findings active and permissions unchanged.
 
 - [x] Apply theme-aware glass to the dashboard shortcuts and bottom dock on phone, tablet and desktop; verify signed-in navigation and both tablet orientations without publishing.

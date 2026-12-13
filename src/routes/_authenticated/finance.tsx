@@ -341,7 +341,7 @@ function FinancePage() {
         </section>
 
         {/* Segmented Pill Tabs */}
-        <div className="flex p-1.5 bg-card/60 border border-border rounded-2xl overflow-x-auto gap-1">
+        <div data-glass-surface="tabs" className="flex p-1.5 bg-card/60 border border-border rounded-2xl overflow-x-auto gap-1">
           <TabPill active={tab === "transactions"} onClick={() => setTab("transactions")}>
             <Wallet className="size-4" strokeWidth={2} />
             <span>المعاملات</span>
@@ -448,6 +448,7 @@ function FinancePage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: -8 }}
                         transition={{ duration: 0.25, delay: Math.min(i * 0.02, 0.2) }}
+                        data-glass-surface="card"
                         className="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-card/60 border border-border hover:border-gold-primary/30 hover:bg-card transition-all"
                       >
                         <div className="flex items-center gap-4 min-w-0">

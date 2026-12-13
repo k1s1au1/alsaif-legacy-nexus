@@ -397,6 +397,7 @@ function ModernTaskCard({
   return (
     <motion.article
       layout
+      data-glass-surface="card"
       initial={{ opacity: 0, scale: 0.9, y: 30 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ delay: index * 0.05, type: "spring", stiffness: 400, damping: 30 }}
