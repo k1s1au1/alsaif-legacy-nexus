@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import {
   MessageCircle,
   CalendarDays,
-  Wallet,
   ListChecks,
   Sparkles,
   Newspaper,
@@ -116,17 +115,6 @@ export function ShortcutsGrid({
         cta: "عرض المناسبات",
         badge: badges["family-occasions"] ?? null,
         stat: stats["family-occasions"] ?? null,
-      },
-      {
-        key: "finance",
-        to: "/finance",
-        title: "الصندوق المالي",
-        description: "الرصيد والمساهمات",
-        icon: Wallet,
-        accent: "from-gold-primary/25 to-transparent",
-        cta: "إدارة الصندوق",
-        badge: badges.finance ?? null,
-        stat: stats.finance ?? null,
       },
       {
         key: "tasks",

@@ -13,7 +13,7 @@ import {
   type Section,
 } from "@/hooks/use-user-role";
 
-/** Sections managed through section_heads (finance included when present in DB). */
+/** Sections managed through section_heads for active app sections. */
 const GOVERNED_SECTIONS: Section[] = [
   "meetings",
   "trips",
@@ -24,7 +24,6 @@ const GOVERNED_SECTIONS: Section[] = [
   "faith",
   "heritage",
   "archive",
-  "finance",
 ];
 
 const BASE_ROLES: { value: AppRole; label: string; hint: string }[] = [

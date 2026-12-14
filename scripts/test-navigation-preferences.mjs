@@ -17,7 +17,7 @@ const member = { canAccessAdmin: false };
 const admin = { canAccessAdmin: true };
 
 test("existing bottom preferences survive without changing either default header", () => {
-  const legacy = ["dashboard", "news", "finance"];
+  const legacy = ["dashboard", "news", "trips"];
   assert.deepEqual(normalizeBottomNavKeys(legacy), legacy);
   assert.equal(getStoredHeaderNavKeys(legacy), undefined);
   assert.deepEqual(normalizeHeaderNavKeys(undefined, admin), ["calendar", "admin"]);
@@ -26,7 +26,7 @@ test("existing bottom preferences survive without changing either default header
 
 test("new and malformed accounts receive usable defaults", () => {
   for (const value of [null, undefined, "broken", { bottom: false }, []]) {
-    assert.deepEqual(normalizeBottomNavKeys(value), ["dashboard", "chat", "finance"]);
+    assert.deepEqual(normalizeBottomNavKeys(value), ["dashboard", "chat", "calendar"]);
     assert.equal(getStoredHeaderNavKeys(value), undefined);
   }
 });

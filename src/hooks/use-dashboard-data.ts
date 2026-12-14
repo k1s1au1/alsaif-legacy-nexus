@@ -202,22 +202,6 @@ export function useDashboardAnnouncements() {
   });
 }
 
-export function useFundBalance() {
-  return useQuery({
-    queryKey: ["fund-balance"],
-    queryFn: async () => {
-      const supabase = getSupabase();
-      const { data: tx } = await supabase.from("fund_transactions").select("amount, type");
-      if (!tx) return 0;
-      return tx.reduce(
-        (acc, t) => (t.type === "contribution" ? acc + Number(t.amount) : acc - Number(t.amount)),
-        0,
-      );
-    },
-    staleTime: 1000 * 60 * 5,
-  });
-}
-
 export function useHeritageSnippet() {
   return useQuery({
     queryKey: ["heritage-snippet"],

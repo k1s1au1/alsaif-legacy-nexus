@@ -13,18 +13,11 @@ import {
   PartyPopper,
   Ticket,
   Users,
-  Wallet,
 } from "lucide-react";
 import { LineageLegacyIcon } from "@/components/icons/lineage-legacy-icon";
 import "@/dashboard-reference-exact.css";
 
 const services = [
-  {
-    to: "/finance",
-    label: "الصندوق المالي",
-    description: "إدارة الموارد المالية للعائلة",
-    icon: Wallet,
-  },
   { to: "/tasks", label: "المهام", description: "إدارة ومتابعة المهام", icon: ListChecks },
   { to: "/trips", label: "الرحلات", description: "تنظيم الرحلات العائلية", icon: Ticket },
   { to: "/meetings", label: "الاجتماعات", description: "جدولة اجتماعات العائلة", icon: Users },

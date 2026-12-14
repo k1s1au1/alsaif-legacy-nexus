@@ -1361,7 +1361,7 @@ function ThemeCard({ active, label, icon, onClick }: any) {
 
 type NotifKey =
   | "meetings" | "occasions" | "trips" | "tasks" | "chat" | "news"
-  | "community" | "finance" | "requests" | "entertainment" | "admin";
+  | "community" | "requests" | "entertainment" | "admin";
 
 const NOTIF_GROUPS: { title: string; items: { key: NotifKey; label: string; desc: string }[] }[] = [
   {
@@ -1384,7 +1384,6 @@ const NOTIF_GROUPS: { title: string; items: { key: NotifKey; label: string; desc
     title: "الأعمال والمتابعة",
     items: [
       { key: "tasks", label: "المهام", desc: "إسناد مهمة لك أو تحديثها." },
-      { key: "finance", label: "الصندوق المالي", desc: "التحويلات والمساهمات والمشاريع." },
       { key: "requests", label: "الطلبات الخاصة", desc: "الردود على طلباتك وتحديث حالتها." },
     ],
   },

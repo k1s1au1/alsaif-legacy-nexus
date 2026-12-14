@@ -20,8 +20,7 @@ export type Section =
   | "community"
   | "faith"
   | "heritage"
-  | "archive"
-  | "finance";
+  | "archive";
 
 export const SECTIONS: Section[] = [
   "meetings",
@@ -33,7 +32,6 @@ export const SECTIONS: Section[] = [
   "faith",
   "heritage",
   "archive",
-  "finance",
 ];
 
 /** Maps legacy/DB section aliases to the official section keys. */
@@ -65,8 +63,6 @@ export function sectionLabel(section: Section | string): string {
       return "نسب وأثر";
     case "archive":
       return "الألبوم";
-    case "finance":
-      return "المالية";
     default:
       return String(section);
   }

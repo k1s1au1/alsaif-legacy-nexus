@@ -24,7 +24,6 @@ import {
   Ticket,
   CalendarDays,
   ListChecks,
-  Wallet,
   BookImage,
   BookOpen,
   ChevronLeft,
@@ -76,7 +75,6 @@ const navItems: { to: string; label: string; icon: any; adminOnly?: boolean }[] 
 ];
 
 const desktopServiceItems: { id: NavItemKey; label: string; description: string }[] = [
-  { id: "finance", label: "الصندوق المالي", description: "إدارة موارد العائلة" },
   { id: "tasks", label: "المهام", description: "تنظيم ومتابعة المهام" },
   { id: "trips", label: "الرحلات", description: "تخطيط الرحلات العائلية" },
   { id: "meetings", label: "الاجتماعات", description: "المواعيد واجتماعات العائلة" },
@@ -441,7 +439,6 @@ function AppShellChrome({
   const usedDockKeys = new Set<NavItemKey>();
   const fallbackDockKeys: NavItemKey[] = [
     "chat",
-    "finance",
     "news",
     "members",
     "calendar",
@@ -1350,20 +1347,6 @@ function AppShellChrome({
                     }}
                   />
                   <QuickActionItem
-                    to="/finance"
-                    label="الصندوق"
-                    icon={<Wallet size={28} strokeWidth={1.8} />}
-                    tone="primary"
-                    restricted={isGuest && !allowedSections.includes("finance")}
-                    onClick={(e: any) => {
-                      if (isGuest && !allowedSections.includes("finance")) {
-                        e.preventDefault(); toast.error("خاص بالعائلة");
-                      } else {
-                        setShowQuickActions(false);
-                      }
-                    }}
-                  />
-                  <QuickActionItem
                     to="/faith"
                     label="الصلاة ومصحفي"
                     icon={<BookOpen size={28} strokeWidth={1.8} />}
@@ -1429,7 +1412,6 @@ const SHELL_TITLE_MAP: [RegExp, string][] = [
   [/^\/meetings/, "الاجتماعات"],
   [/^\/tasks/, "المسؤوليات"],
   [/^\/events/, "المهام"],
-  [/^\/finance/, "صندوق العائلة"],
   [/^\/archive/, "الألبوم العائلي"],
   [/^\/calendar/, "تقويم العائلة"],
   [/^\/heritage/, "نسب وأثر"],

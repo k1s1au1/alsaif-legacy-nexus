@@ -8,7 +8,6 @@ import {
   UsersRound,
   Handshake,
   Lock,
-  Wallet,
   BookImage,
   User,
   Settings,
@@ -28,7 +27,6 @@ export type NavItemKey =
   | "tasks"
   | "members"
   | "vault"
-  | "finance"
   | "archive"
   | "profile"
   | "settings"
@@ -56,7 +54,6 @@ export const NAV_REGISTRY: NavItemDef[] = [
   { id: "tasks", to: "/tasks", label: "مهامي", icon: ListChecks },
   { id: "members", to: "/community", label: "الأعضاء", icon: Handshake },
   { id: "vault", to: "/vault", label: "الخزنة", icon: Lock },
-  { id: "finance", to: "/finance", label: "الصندوق", icon: Wallet },
   { id: "archive", to: "/archive", label: "الألبوم", icon: BookImage },
   { id: "family-occasions", to: "/family-occasions", label: "مناسبات العائلة", icon: PartyPopper },
   { id: "profile", to: "/profile", label: "ملفي", icon: User },
@@ -72,7 +69,7 @@ export const NAV_REGISTRY: NavItemDef[] = [
  * compatibility. Only indexes 1 and 2 are user configurable; the rendered
  * dock always inserts Family Services in the middle and More at the end.
  */
-export const DEFAULT_NAV_KEYS: NavItemKey[] = ["dashboard", "chat", "finance"];
+export const DEFAULT_NAV_KEYS: NavItemKey[] = ["dashboard", "chat", "calendar"];
 
 const NAV_ITEM_KEYS = new Set<NavItemKey>(NAV_REGISTRY.map((item) => item.id));
 const DEFAULT_CUSTOM_NAV_KEYS: NavItemKey[] = DEFAULT_NAV_KEYS.slice(1);

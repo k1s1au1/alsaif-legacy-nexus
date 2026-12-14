@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, History, Wallet, Users, CheckCircle2, Trophy } from "lucide-react";
+import { Award, History, Users, CheckCircle2, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-export type BadgeType = "attender" | "storyteller" | "supporter" | "initiator" | "achiever";
+export type BadgeType = "attender" | "storyteller" | "initiator" | "achiever";
 
 interface BadgeMeta {
   id: BadgeType;
@@ -28,13 +28,6 @@ const BADGES: Record<BadgeType, BadgeMeta> = {
     description: "ساهم في تدوين إرث وتاريخ العائلة",
     icon: History,
     color: "text-emerald-500 bg-emerald-500/10",
-  },
-  supporter: {
-    id: "supporter",
-    label: "وسام الداعم",
-    description: "مساهم فعال في صندوق العائلة",
-    icon: Wallet,
-    color: "text-amber-500 bg-amber-500/10",
   },
   initiator: {
     id: "initiator",
@@ -104,13 +97,6 @@ export function AchievementBadges({
         if ((taskCount || 0) >= 3) badges.push("achiever");
         if ((iniCount || 0) >= 1) badges.push("initiator");
 
-        // For supporter, we'd check bank_transfers, but for now let's assume if they have any approved transfer
-        const { count: transCount } = await supabase
-          .from("bank_transfers")
-          .select("*", { count: "exact", head: true })
-          .eq("submitted_by", userId)
-          .eq("status", "approved");
-        if ((transCount || 0) >= 1) badges.push("supporter");
 
         setActiveBadges(badges);
       } catch (e) {

@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Users, ListChecks, Wallet } from "lucide-react";
+import { CalendarDays, Users, ListChecks } from "lucide-react";
 
 const items = [
   { to: "/family-occasions", label: "المناسبات", icon: CalendarDays },
   { to: "/meetings", label: "الاجتماعات", icon: Users },
   { to: "/tasks", label: "المهام", icon: ListChecks },
-  { to: "/finance", label: "الصندوق المالي", icon: Wallet },
 ] as const;
 
 export function DesktopSidebarQuickAccess() {
