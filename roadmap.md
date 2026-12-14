@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Hide below-model family services on phones and portrait tablets, reclaim their space, and hide the dock on computers and landscape tablets.
-- [ ] Remove the family fund box from the dashboard without changing financial records or access.
+- [x] Hide below-model family services on phones and portrait tablets, reclaim their space, and hide the dock on computers and landscape tablets; verified signed-in layouts and tablet rotation.
+- [x] Remove the family fund box from the dashboard without changing financial records or access; preserve the remaining statistics at full width.
 
 - [x] Extend glass materials to site cards, forms, tabs and dialogs; verify signed-in sections and phone/tablet/desktop layouts without publishing.
 - [ ] Review shared-file access findings; user chose to defer; leave all three findings active and permissions unchanged.
