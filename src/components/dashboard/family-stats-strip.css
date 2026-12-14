@@ -1,7 +1,5 @@
 /* Approved continuous summary: informational content, never navigation. */
 .family-stats-strip {
-  --stats-field: var(--identity-header, var(--primary));
-  --stats-on-field: var(--identity-text-on-nav, var(--primary-foreground));
   --stats-surface: var(--identity-soft, var(--card));
   --stats-ink: var(--identity-text, var(--primary));
   --stats-accent: var(--identity-accent, var(--gold-primary));
@@ -24,56 +22,6 @@
 }
 .family-stats-strip :is(dl, dt, dd) {
   margin: 0;
-}
-.family-stats-strip__fund {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 22px 20px;
-  border: 1px solid var(--stats-rule);
-  border-radius: 20px;
-  background: var(--stats-field);
-  color: var(--stats-on-field);
-  text-align: center;
-}
-.family-stats-strip__wallet {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  stroke-width: 1.6;
-}
-.family-stats-strip__fund dl {
-  min-width: 0;
-  width: 100%;
-}
-.family-stats-strip__fund dt {
-  font-size: 18px;
-  line-height: 1.5;
-  font-weight: 700;
-}
-.family-stats-strip__fund dd {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  min-width: 0;
-  margin-top: 8px;
-}
-.family-stats-strip__fund bdi {
-  max-width: 100%;
-  font-size: clamp(1rem, calc(150cqi / var(--balance-characters)), 4.5rem);
-  font-weight: 900;
-  line-height: 1.15;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.family-stats-strip__fund dd > span {
-  opacity: 0.8;
-  font-size: 14px;
-  line-height: 1.5;
 }
 .family-stats-strip__metrics {
   display: grid;
@@ -156,20 +104,9 @@
     border: 1px solid var(--stats-rule);
     border-radius: 22px;
   }
-  .family-stats-strip__fund,
   .family-stats-strip__metrics {
     border: 0;
     border-radius: 0;
-  }
-  .family-stats-strip__fund {
-    padding: 28px 24px;
-  }
-  .family-stats-strip__wallet {
-    width: 42px;
-    height: 42px;
-  }
-  .family-stats-strip__fund dt {
-    font-size: 20px;
   }
   .family-stats-strip__metric {
     padding: 24px 12px;
