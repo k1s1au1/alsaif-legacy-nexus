@@ -1,0 +1,11 @@
+COMMENT ON TABLE public.fund_transactions IS 'DEPRECATED: family fund removed; empty and inaccessible pending physical deletion.';
+COMMENT ON TABLE public.bank_transfers IS 'DEPRECATED: family fund removed; empty and inaccessible pending physical deletion.';
+COMMENT ON TABLE public.family_projects IS 'DEPRECATED: family fund removed; empty and inaccessible pending physical deletion.';
+COMMENT ON TABLE public.family_project_contributions IS 'DEPRECATED: family fund removed; empty and inaccessible pending physical deletion.';
+REVOKE ALL ON public.fund_transactions,public.bank_transfers,public.family_projects,public.family_project_contributions FROM anon,authenticated,service_role;
+DO $$ DECLARE r record; BEGIN FOR r IN SELECT tablename,policyname FROM pg_policies WHERE schemaname='public' AND tablename IN ('fund_transactions','bank_transfers','family_projects','family_project_contributions') LOOP EXECUTE format('DROP POLICY %I ON public.%I',r.policyname,r.tablename); END LOOP; END $$;
+DROP TRIGGER IF EXISTS bank_transfer_on_approve_trigger ON public.bank_transfers;
+DROP TRIGGER IF EXISTS prevent_duplicate_fund_tx_trigger ON public.fund_transactions;
+DROP FUNCTION IF EXISTS public.bank_transfer_on_approve();
+DROP FUNCTION IF EXISTS public.prevent_duplicate_fund_tx();
+COMMENT ON COLUMN public.notification_preferences.finance IS 'DEPRECATED: removed category; no financial notifications are produced by the app.';

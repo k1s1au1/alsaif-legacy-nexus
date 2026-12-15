@@ -49,7 +49,7 @@
     direction:rtl!important;
   }
 
-  /* Profile section: compact, no finance/statistics block. */
+  /* Profile section: compact, no statistics block. */
   aside.fixed.inset-y-0.right-0.z-\[120\]>div:first-child{
     padding:38px 28px 24px!important;
     min-height:208px!important;

@@ -8,6 +8,20 @@
       "when": 1791386552924,
       "tag": "0000_rich_push_images_all_sections",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797331418664,
+      "tag": "0001_retire_empty_financial_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797331477803,
+      "tag": "0002_prevent_retired_financial_assignments",
+      "breakpoints": true
     }
   ]
 }

@@ -79,7 +79,7 @@ await build({
       setup(builder) {
         const mocks = {
           "@tanstack/react-router": `import React from 'react';export function Link({to,params,search,children,...props}){const href=to?.replace('$tripId',params?.tripId||'trip');return <a {...props} href={href} onClick={e=>{e.preventDefault();window.qaActions.push(href)}}>{children}</a>}`,
-          "@/hooks/use-dashboard-data": `const news=[];export const useUpcomingEvents=()=>({data:window.qaEvents});export const useDashboardAnnouncements=()=>({data:news});export const useDashboardCounts=()=>({data:{members:12,tasks:1}});export const useFundBalance=()=>({data:125000});export const useHeritageSnippet=()=>({data:null});export const useProfile=()=>({data:{realName:'عضو تجريبي'}});`,
+          "@/hooks/use-dashboard-data": `const news=[];export const useUpcomingEvents=()=>({data:window.qaEvents});export const useDashboardAnnouncements=()=>({data:news});export const useDashboardCounts=()=>({data:{members:12,tasks:1}});export const useHeritageSnippet=()=>({data:null});export const useProfile=()=>({data:{realName:'عضو تجريبي'}});`,
           "@/hooks/use-dashboard-occasions": `export const useDashboardOccasions=()=>({data:window.qaOccasions});`,
           "@/hooks/use-site-logo": `export const useSiteLogo=()=>null;`,
           "@/hooks/use-today-site-visits": `export const useTodayVisitorCount=()=>12;`,

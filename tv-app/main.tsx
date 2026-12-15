@@ -6,7 +6,7 @@ import {
   Home, CalendarDays, UsersRound, Newspaper, GitBranch, Plane, ListChecks, Images,
   Settings, LayoutGrid, ArrowRight, ArrowLeft, MapPin, Clock3, Maximize2, X,
   RefreshCw, Check, CircleCheck, LogOut, ChevronLeft, ChevronRight, BookOpen,
-  Bell, Wallet, LockKeyhole, MessageCircle, Lightbulb, UserRound, ImageOff,
+  Bell, LockKeyhole, MessageCircle, Lightbulb, UserRound, ImageOff,
 } from "lucide-react";
 import { getCurrentUser, supabase } from "@/integrations/supabase/client";
 import { clearOfflineData } from "@/lib/offline-data";
@@ -199,7 +199,7 @@ function ImageViewer({ item, view, startPhoto, onClose }: { item: TvItem; view: 
 }
 
 function Services({ navigate }: { navigate: (view: TvView) => void }) {
-  const extra = [["الصندوق المالي", "/finance", Wallet], ["الصلاة ومصحفي", "/faith", BookOpen], ["الدردشة", "/chat", MessageCircle], ["الخزنة", "/vault", LockKeyhole], ["الاقتراحات", "/suggestions", Lightbulb], ["الإشعارات", "/notifications", Bell]] as const;
+  const extra = [["الصلاة ومصحفي", "/faith", BookOpen], ["الدردشة", "/chat", MessageCircle], ["الخزنة", "/vault", LockKeyhole], ["الاقتراحات", "/suggestions", Lightbulb], ["الإشعارات", "/notifications", Bell]] as const;
   return <><PageHead title="خدمات العائلة" /><div className="tv-services">{views.filter(v => !["home", "services"].includes(v[0])).map(([view, title, Icon]) => <button type="button" data-tv-focus={`service-${view}`} key={view} onClick={() => navigate(view)}><Icon /><span>{title}</span></button>)}{extra.map(([title, path, Icon]) => <button type="button" data-tv-focus={`service-${path}`} key={path} onClick={() => web(path)}><Icon /><span>{title}</span></button>)}</div></>;
 }
 

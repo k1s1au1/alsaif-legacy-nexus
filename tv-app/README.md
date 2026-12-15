@@ -10,7 +10,7 @@ Apply `supabase/migrations/20261029235110_tv_device_pairing.sql` and deploy the 
 
 Occasions use the **same `Preview` renderer, selected templates, text, fonts and colors as the existing family occasions page**. All templates are bundled. Preview, open invitation, fullscreen zoom and directional pan are available. Actual members' photos, news photos, trips and archive images are loaded through their existing storage access paths. No sample posts or fabricated family relations ship in the application.
 
-Implemented TV views: home, occasions, member posts, news, genealogy/legacy, trips, meetings, tasks, photo archive and services. Existing finance, Quran, chat, vault, suggestions, notifications, detailed trip registration and color customization open the corresponding live website page with a native "العودة للتلفزيون" button. Their forms retain their existing behavior.
+Implemented TV views: home, occasions, member posts, news, genealogy/legacy, trips, meetings, tasks, photo archive and services. Existing Quran, chat, vault, suggestions, notifications, detailed trip registration and color customization open the corresponding live website page with a native "العودة للتلفزيون" button. Their forms retain their existing behavior.
 
 Requires Android TV 8.0+ and a current Android System WebView (Chromium 100+). Navigation: D-pad, OK, Back. The first version is a debug-signed installable preview, not a Play Store release. Verify sign-in, invitation rendering and D-pad behavior on a physical TV before distribution.
 

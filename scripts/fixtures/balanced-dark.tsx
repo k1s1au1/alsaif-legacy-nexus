@@ -241,7 +241,7 @@ function Header() {
           title="السيف"
           path="/dashboard"
           shortcuts={[]}
-          services={NAV_REGISTRY.filter((item) => ["finance", "tasks", "trips", "meetings"].includes(item.id))
+          services={NAV_REGISTRY.filter((item) => ["family-occasions", "tasks", "trips", "meetings"].includes(item.id))
             .map((item) => ({ ...item, description: "إدارة خدمات العائلة" }))}
           onOpenMenu={() => {}}
           account={<span>حساب المعاينة</span>}

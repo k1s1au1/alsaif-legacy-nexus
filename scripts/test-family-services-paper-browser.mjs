@@ -200,7 +200,6 @@ try {
   await send("Runtime.enable");
   mkdirSync("test-results/services-paper", { recursive: true });
   const routes = [
-    "/finance",
     "/tasks",
     "/trips",
     "/meetings",

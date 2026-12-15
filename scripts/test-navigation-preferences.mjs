@@ -74,3 +74,12 @@ test("restoring header defaults retains bottom choices and follows future permis
 test("bottom updates retain the legacy format until a header is customized", () => {
   assert.deepEqual(updateNavigationPreferences(null, { bottom: ["dashboard", "archive", "profile"] }), ["dashboard", "archive", "profile"]);
 });
+
+// Removed destinations saved by an older app must not return through preferences.
+test("retired financial shortcuts are discarded without losing the other destinations", () => {
+  assert.deepEqual(normalizeBottomNavKeys(["dashboard", "finance", "trips"]), ["dashboard", "trips", "chat"]);
+  assert.deepEqual(normalizeHeaderNavKeys(["finance", "news"], member), ["news", "calendar"]);
+  const saved = updateNavigationPreferences({ v: 1, bottom: ["dashboard", "finance", "tasks"], header: ["finance", "chat"] }, {});
+  assert.deepEqual(normalizeBottomNavKeys(saved), ["dashboard", "tasks", "chat"]);
+  assert.deepEqual(getStoredHeaderNavKeys(saved), ["chat"]);
+});

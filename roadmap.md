@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Remove all family fund code, navigation, notifications and permissions; retire the old destination.
-- [ ] Permanently delete the financial tables and their records as approved by the user; verify remaining sections.
+- [x] Remove family fund functionality, navigation, badges, queries, backup entries, notification category and permissions; old bookmarks redirect to the dashboard.
+- [x] Permanently delete all financial records; verify all four tables are empty, remove their client grants/policies and financial processing functions.
+- [ ] Physically drop the four retired financial tables and dedicated types; still refused by the platform after the user changed the permission. The empty tables are marked deprecated and inaccessible.
 
 - [x] Hide below-model family services on phones and portrait tablets, reclaim their space, and hide the dock on computers and landscape tablets; verified signed-in layouts and tablet rotation.
 - [x] Remove the family fund box from the dashboard without changing financial records or access; preserve the remaining statistics at full width.

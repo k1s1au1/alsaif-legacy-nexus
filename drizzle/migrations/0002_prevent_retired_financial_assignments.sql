@@ -1,0 +1,2 @@
+ALTER TABLE public.user_roles ADD CONSTRAINT no_retired_financial_role CHECK (role::text <> 'head_finance');
+ALTER TABLE public.section_heads ADD CONSTRAINT no_retired_financial_section CHECK (section::text <> 'finance');

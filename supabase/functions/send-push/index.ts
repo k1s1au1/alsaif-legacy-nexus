@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
     const prefMap: [string, string][] = [
       ["meeting", "meetings"], ["chat", "chat"], ["task", "tasks"],
       ["occasion", "occasions"], ["event", "occasions"], ["trip", "trips"],
-      ["finance", "finance"], ["fund", "finance"], ["majlis", "news"], ["news", "news"],
+      ["majlis", "news"], ["news", "news"],
       ["request", "requests"], ["community", "community"], ["member-post", "community"],
       ["admin", "admin"], ["game", "entertainment"], ["entertain", "entertainment"],
     ];
