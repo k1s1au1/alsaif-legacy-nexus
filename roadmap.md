@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Remove all family fund code, navigation, notifications and permissions; retire the old destination.
+- [ ] Permanently delete the financial tables and their records as approved by the user; verify remaining sections.
+
 - [x] Hide below-model family services on phones and portrait tablets, reclaim their space, and hide the dock on computers and landscape tablets; verified signed-in layouts and tablet rotation.
 - [x] Remove the family fund box from the dashboard without changing financial records or access; preserve the remaining statistics at full width.
 
